@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="description" content="Lumina – A student-built clarity and counselling platform to guide students in communication, discipline, decision-making, and personal growth.">
+
+<meta name="keywords" content="student counselling, career clarity, communication skills, student guidance, discipline, teamwork">
+
+<meta name="author" content="Aarya Paygude">
+
+<meta charset="UTF-8">
+<title>LUMINA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  color: #ffffff !important;
+}
+
+button {
+  color: #001D39 !important;
+}
+
+input {
+  color: #000000 !important;
+  background: #ffffff;
+
+}
+
+/* ================= GLOBAL ================= */
+
+*{
+  box-sizing:border-box;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100vh;
+  font-family:system-ui,sans-serif;
+  color:#ffffff;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ================= CALM ANIMATED GRADIENT ================= */
+
+body{
+  background:linear-gradient(120deg,
+    #001D39,
+    #0A4174,
+    #49769F,
+    #4E8EA2,
+    #6EA2B3
+  );
+  background-size:300% 300%;
+  animation:softGradient 45s ease infinite;
+}
+
+@keyframes softGradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ================= GALAXY BACKGROUND ================= */
+
+.stars{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+/* Tiny twinkling stars */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0.6;
+  animation:twinkle 4s infinite ease-in-out alternate;
+}
+
+@keyframes twinkle{
+  0%{opacity:0.3;}
+  50%{opacity:1;}
+  100%{opacity:0.4;}
+}
+
+/* Shooting star */
+.shooting-star{
+  position:absolute;
+  width:2px;
+  height:80px;
+  background:linear-gradient(-45deg, white, rgba(255,255,255,0));
+  opacity:0;
+  transform:rotate(45deg);
+  animation:shoot 18s linear infinite;
+}
+
+@keyframes shoot{
+  0%{
+    opacity:0;
+    transform:translateX(0) translateY(0) rotate(45deg);
+  }
+  8%{
+    opacity:1;
+  }
+  25%{
+    opacity:0;
+    transform:translateX(-700px) translateY(700px) rotate(45deg);
+  }
+  100%{
+    opacity:0;
+  }
+}
+
+/* Soft galaxy glow overlay */
+body::after{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at 70% 30%,
+    rgba(255,255,255,0.08),
+    transparent 60%);
+  pointer-events:none;
+  z-index:0;
+.shooting-star{
+  position:absolute;
+  width:2px;
+  height:100px;
+  background:linear-gradient(-45deg, white, rgba(255,255,255,0));
+  opacity:0;
+  transform:rotate(45deg);
+  animation:shoot 12s linear infinite;
+}
+
+@keyframes shoot{
+  0%{
+    opacity:0;
+    transform:translateX(0) translateY(0) rotate(45deg);
+  }
+  5%{
+    opacity:1;
+  }
+  30%{
+    opacity:0;
+    transform:translateX(-900px) translateY(900px) rotate(45deg);
+  }
+  100%{
+    opacity:0;
+  }
+}
+
+}
+/* ================= APP TRANSITION ================= */
+
+#app{
+  position:relative;
+  z-index:2;
+  transition:opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* ================= LAYOUT ================= */
+
+.container{
+  display:flex;
+  min-height:100vh;
+  position:relative;
+  z-index:2;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+  width:230px;
+  padding:25px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(18px);
+  transition:0.4s ease;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:30px;
+  letter-spacing:1px;
+}
+
+.nav-item{
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.nav-item:hover{
+  background:rgba(255,255,255,0.15);
+}
+
+.nav-item.active{
+  background:rgba(255,255,255,0.25);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+  flex:1;
+  padding:30px;
+  animation:fadeUp 0.6s ease;
+}
+
+/* ================= RIGHT PANEL ================= */
+
+.right-panel{
+  width:260px;
+  padding:25px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(18px);
+}
+
+/* ================= CARDS ================= */
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  padding:20px;
+  border-radius:18px;
+  margin-bottom:20px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.35);
+  transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 35px rgba(0,0,0,0.45);
+}
+
+/* ================= GRID ================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+/* ================= OPTIONS ================= */
+
+.option{
+  background:#7BBDE8;
+  color:#001D39;
+  padding:10px;
+  margin:8px 0;
+  border-radius:10px;
+  cursor:pointer;
+  text-align:center;
+  font-weight:600;
+  transition:0.3s ease;
+  position:relative;
+  z-index:3;
+}
+
+.option:hover{
+  transform:scale(1.04);
+}
+
+/* ================= BUTTONS ================= */
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#7BBDE8;
+  color:#001D39;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+  position:relative;
+  z-index:3;
+}
+
+button:hover{
+  transform:scale(1.04);
+  box-shadow:0 0 12px rgba(255,255,255,0.5);
+}
+
+/* ================= TIMER ================= */
+
+.timer{
+  font-weight:bold;
+  margin-bottom:10px;
+  font-size:18px;
+  animation:slowPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes slowPulse{
+  0%{opacity:1;}
+  50%{opacity:0.6;}
+  100%{opacity:1;}
+}
+
+/* ================= PROGRESS BAR ================= */
+
+.progress{
+  width:100%;
+  height:8px;
+  background:rgba(255,255,255,0.2);
+  border-radius:6px;
+  margin:10px 0;
+  overflow:hidden;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  background:#B57EDC;
+  transition:width 0.6s ease;
+}
+
+/* ================= FLOAT XP ================= */
+
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(20px);}
+  40%{opacity:1;}
+  100%{opacity:0;transform:translateY(-35px);}
+}
+
+/* ================= POP ANIMATION ================= */
+
+@keyframes pop{
+  0%{transform:translate(-50%,-50%) scale(0);}
+  60%{transform:translate(-50%,-50%) scale(1.2);}
+  100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* ================= FADE UP ================= */
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= LEGEND SCREEN ================= */
+
+.legend-screen{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:40px;
+  animation:fadeUp 0.8s ease;
+}
+
+/* ================= CALENDAR ================= */
+
+.calendar table{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+}
+
+.calendar td{
+  padding:5px;
+}
+
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+
+/* ================= STATE ================= */
+let student="";
+let heroXP=0;
+let savedCareers=[];
+let careerTracks={};
+
+let completedC=[];
+let currentSection=null;
+let questionIndex=0;
+let timer=null;
+let QUESTION_TIME=15;
+
+let funFactInterval;
+
+/* ================= INTRO ================= */
+
+function createStars(){
+  const container=document.createElement("div");
+  container.className="stars";
+  document.body.appendChild(container);
+
+  /* Tiny stars */
+  for(let i=0;i<80;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*window.innerHeight+"px";
+    star.style.left=Math.random()*window.innerWidth+"px";
+    star.style.animationDelay=(Math.random()*4)+"s";
+    container.appendChild(star);
+  }
+
+  /* Shooting stars */
+for(let i=0;i<30;i++){   // was 4 — now 30
+  const shooting=document.createElement("div");
+  shooting.className="shooting-star";
+  shooting.style.top=Math.random()*window.innerHeight+"px";
+  shooting.style.left=Math.random()*window.innerWidth+"px";
+  shooting.style.animationDelay=(Math.random()*15)+"s"; 
+  container.appendChild(shooting);
+}
+
+}
+
+/* Start galaxy */
+createStars();
+
+/* Then start app */
+renderIntro();
+
+function renderIntro(){
+show(`
+<div style="
+  text-align:center;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  box-sizing:border-box;
+">
+
+<h1 style="font-size:60px;color:#ffffff;">LUMINA</h1>
+
+<p style="font-size:22px;max-width:600px;margin:0 auto 40px;line-height:1.6;">
+Clarity. Construction. Confidence.  
+Build your direction before you decide your future.
+</p>
+
+<button style="font-size:18px;padding:12px 28px;" onclick="renderProfile()">
+Start Your Journey
+</button>
+</div>
+`);
+}
+function renderProfile(){
+show(`
+<div style="
+  text-align:center;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  box-sizing:border-box;
+">
+
+<h2 style="font-size:34px;margin-bottom:25px;">
+Let’s Start With You
+</h2>
+
+<p style="font-size:18px;margin-bottom:30px;">
+Enter your name to personalize your journey.
+</p>
+
+<input id="nameInput" 
+style="padding:14px 18px;font-size:18px;border-radius:8px;border:1px solid #ccc;width:260px;"
+placeholder="Your Name">
+
+<br><br>
+
+<button style="font-size:18px;padding:12px 28px;" onclick="saveName()">
+Continue
+</button>
+
+</div>
+`);
+}
+function saveName(){
+student=document.getElementById("nameInput").value.trim();
+if(!student) return alert("Enter name");
+renderFounderPage();
+}
+function renderFounderPage(){
+
+show(`
+<div style="padding:60px 20px;max-width:800px;margin:auto;line-height:1.8;">
+
+<h1 style="color:#B57EDC;font-size:36px;">MESSAGE FROM YOUR SENIOR</h1>
+
+<h2 style="margin-top:10px;">Hi ${student} 👋</h2>
+
+<p style="margin-top:25px;">
+If you're feeling confused right now, you're not alone.
+The pressure to figure everything out — career, future, expectations — can feel heavy.
+Sometimes it feels like everyone else already knows what they’re doing.
+</p>
+
+<p><strong>There is nothing wrong with you.</strong></p>
+
+<h3 style="margin-top:30px;">Who I Am</h3>
+
+<p>
+I’m not an expert. I’m not a motivational speaker.
+I’m a student — your senior — someone who has stood where you are standing right now.
+I faced the same confusion about direction and what comes next.
+</p>
+
+<p>
+I wasn’t lazy. I wasn’t incapable.
+I was just unclear.
+</p>
+
+<h3 style="margin-top:30px;">Why LUMINA Exists</h3>
+
+<p>
+Students often receive advice without clarity,
+motivation without direction,
+and pressure instead of support.
+</p>
+
+<p>
+LUMINA was built to help you understand yourself first,
+then explore calmly,
+then move forward step by step.
+</p>
+
+<h3 style="margin-top:30px;">My Promise</h3>
+
+<p>
+LUMINA will not rush you.
+It will not compare you.
+It will not judge you.
+</p>
+
+<p>
+It will guide you.
+</p>
+
+<p style="margin-top:25px;">
+<em>Slow clarity is better than fast confusion.</em>
+</p>
+
+<p style="margin-top:30px;font-weight:600;">
+— Built for students. By a student. 
+                        <br>- AARYA PAYGUDE
+</p>
+
+<button style="margin-top:40px;font-size:16px;padding:10px 25px;" onclick="renderDashboard()">
+Continue
+</button>
+
+</div>
+`);
+}
+
+
+/* ================= LAYOUT ================= */
+function layout(content){
+return `
+<div class="container">
+
+  <div class="sidebar">
+    <div class="logo">LUMINA</div>
+    <div class="nav-item" onclick="renderDashboard()">Dashboard</div>
+    <div class="nav-item" onclick="render10C()">10C Framework</div>
+    <div class="nav-item" onclick="renderCareerExplorer()">Career Explorer</div>
+   <div class="nav-item" onclick="renderConstruction()">Career Construction</div>
+  <div class="nav-item" onclick="renderCounselling()">Counselling Room</div>
+  </div>
+
+  <div class="main">
+    ${content}
+  </div>
+
+  <div class="right-panel">
+    ${renderProfilePanel()}
+  </div>
+
+</div>
+`;
+}
+
+/* ================= PROFILE PANEL ================= */
+function renderProfilePanel(){
+  const today=new Date();
+  const month=today.toLocaleString('default',{month:'long'});
+  const year=today.getFullYear();
+
+  return `
+    <div style="text-align:center;">
+      <div style="width:80px;height:80px;border-radius:50%;background:#E6D6F5;margin:0 auto 15px;"></div>
+      <h3>${student || "Student"}</h3>
+      <p>Total XP: ${heroXP}</p>
+    </div>
+
+    <div class="calendar">
+      <h4>${month} ${year}</h4>
+      <table>
+        <tr>
+          <th>S</th><th>M</th><th>T</th><th>W</th>
+          <th>T</th><th>F</th><th>S</th>
+        </tr>
+        ${generateCalendar(today)}
+      </table>
+    </div>
+  `;
+}
+
+function generateCalendar(date){
+  const year=date.getFullYear();
+  const month=date.getMonth();
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+
+  let html="<tr>";
+  let dayCount=0;
+
+  for(let i=0;i<firstDay;i++){
+    html+="<td></td>";
+    dayCount++;
+  }
+
+  for(let day=1;day<=daysInMonth;day++){
+    if(dayCount===7){
+      html+="</tr><tr>";
+      dayCount=0;
+    }
+
+    if(day===date.getDate()){
+      html+=`<td style="background:#B57EDC;color:white;border-radius:50%;">${day}</td>`;
+    }else{
+      html+=`<td>${day}</td>`;
+    }
+
+    dayCount++;
+  }
+
+  html+="</tr>";
+  return html;
+}
+
+/* ================= DASHBOARD ================= */
+function renderDashboard(){
+
+let saved = savedCareers.length>0 ? savedCareers.join(", ") : "No career selected yet";
+
+show(layout(`
+
+<div class="card">
+  <h2>Welcome ${student} ✨</h2>
+  <p>This is your clarity command center.</p>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h3>🔥 Total XP</h3>
+    <p style="font-size:24px;font-weight:bold;">${heroXP}</p>
+  </div>
+
+  <div class="card">
+    <h3>🧠 10C Completed</h3>
+    <p>${completedC.length} Sections</p>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Saved Careers</h3>
+    <p>${saved}</p>
+  </div>
+
+</div>
+
+<div class="card">
+  <h3>🧠 Lumina Brain Drop</h3>
+  <p id="funFactText" style="font-size:17px;line-height:1.8;"></p>
+</div>
+
+`));
+
+setTimeout(startFunFacts,100);
+}
+
+/* ================= FUN FACTS ================= */
+function startFunFacts(){
+
+  const facts=[
+
+    "Here’s something real: clarity doesn’t come from thinking harder. It comes from doing small things consistently. The more action you take, the less confused you feel.",
+
+    "You’re not lost. You’re in the upgrade phase. And upgrades feel uncomfortable before they feel powerful.",
+
+    "Most people wait to feel ready. The ones who grow start before they feel ready.",
+
+    "Confidence isn’t built by winning. It’s built by trying again after not winning.",
+
+    "Skill stacks quietly. One small improvement every day becomes a completely different version of you in a year.",
+
+    "Comparison fades when you’re too busy building your own lane.",
+
+    "You don’t need a 10-year plan. You need today’s clear step.",
+
+    "Clarity reduces stress more than motivation ever will.",
+
+    "The person you want to become is built through repetition, not inspiration.",
+
+    "Confusion is temporary. Construction is permanent."
+
+  ];
+
+  const textElement=document.getElementById("funFactText");
+  if(!textElement) return;
+
+  function showRandomFact(){
+    textElement.style.opacity=0;
+    setTimeout(()=>{
+      textElement.innerText=facts[Math.floor(Math.random()*facts.length)];
+      textElement.style.opacity=1;
+    },300);
+  }
+
+  showRandomFact();
+  clearInterval(funFactInterval);
+  funFactInterval=setInterval(showRandomFact,7000);
+}
+
+/* ================= 10C ================= */
+/* ================= 10C STRUCTURE ================= */
+const sections=[
+  {key:"curiosity",title:"Curiosity",questions:[
+    "Do you often wonder about new things beyond school subjects?",
+    "Do you enjoy learning without a specific goal?",
+    "Do you feel motivated to explore unknown topics?",
+    "Do you ask questions even if you might look silly?",
+    "Do you often research topics on your own?"
+  ]},
+  {key:"confusion",title:"Confusion",questions:[
+    "Do you feel overwhelmed by too many career options?",
+    "Do you compare yourself to friends and feel lost?",
+    "Do you feel unsure what your strengths are?",
+    "Do you overthink your decisions?",
+    "Do you fear making the wrong choice?"
+  ]},
+  {key:"connection",title:"Connection",questions:[
+    "Do you feel understood by your peers regarding your struggles?",
+    "Do you wish there were mentors to guide you?",
+    "Do you seek advice before acting?",
+    "Do you feel support matters more than pressure?",
+    "Do you find value in community discussion?"
+  ]},
+  {key:"clarity",title:"Clarity",questions:[
+    "Do you understand your core values?",
+    "Are you aware of your key skills?",
+    "Do you know what excites you most?",
+    "Do you understand your personality style?",
+    "Can you articulate your future goals?",
+    "Do you know what motivates you?",
+    "Are you aware of your decision-making style?",
+    "Do you know what environment you thrive in?"
+  ]},
+  {key:"choices",title:"Choices",questions:[
+    "Are you aware of career paths outside engineering, medicine, civil services?",
+    "Do you know creative career options available today?",
+    "Do you consider commerce, coding, content creation paths?",
+    "Do you prioritize interest over prestige?",
+    "Do you research options before deciding?"
+  ]},
+  {key:"comparison",title:"Comparison",questions:[
+    "Do you compare lifestyles of different careers?",
+    "Do you compare risks of each career path?",
+    "Do you compare compensation potential?",
+    "Do you make decisions based on logical evaluation?",
+    "Do you feel fear when comparing yourself to others?"
+  ]},
+  {key:"commitment",title:"Commitment",questions:[
+    "Do you create a plan once you choose a path?",
+    "Do you follow a daily or weekly roadmap?",
+    "Do you track your progress regularly?",
+    "Do you take consistent action towards goals?",
+    "Do you hold yourself accountable for decisions?"
+  ]},
+  {key:"consistency",title:"Consistency",questions:[
+    "Do you maintain learning every day?",
+    "Do you take small steps even when tired?",
+    "Do you track your streaks or milestones?",
+    "Do you complete planned tasks without skipping?",
+    "Do you review your weekly performance?"
+  ]},
+  {key:"confidence",title:"Confidence",questions:[
+    "Do you act bravely even when unsure?",
+    "Do you control comparison pressure?",
+    "Do you have a constructive mindset?",
+    "Can you bounce back from setbacks?",
+    "Do you trust your own decisions?"
+  ]},
+  {key:"career",title:"Career",questions:[
+    "Do you actively work on skills for your chosen career?",
+    "Do you seek collaboration opportunities?",
+    "Do you try projects to test your skills?",
+    "Do you gather feedback to improve?",
+    "Do you plan to get certifications to strengthen your profile?"
+  ]}
+];
+function render10C(){
+let html="<h2>10C Framework</h2><div class='grid'>";
+sections.forEach(sec=>{
+html+=`
+<div class="card" onclick="startSection('${sec.key}')">
+<h3>${sec.title}</h3>
+<p>${completedC.includes(sec.key)?"✔ Completed":"Start"}</p>
+</div>`;
+});
+html+="</div>";
+show(layout(html));
+}
+
+function startSection(key){
+currentSection=sections.find(s=>s.key===key);
+questionIndex=0;
+showQuestion();
+}
+
+function showQuestion(){
+clearInterval(timer);
+
+if(questionIndex>=currentSection.questions.length){
+
+    heroXP+=5;
+
+    if(!completedC.includes(currentSection.key)){
+        completedC.push(currentSection.key);
+    }
+
+    currentSection=null;
+
+    // 🔥 Check if all 10C completed
+    if(completedC.length === sections.length){
+        show10CResults();
+    }else{
+        render10C();
+    }
+
+    return;
+function show10CResults(){
+
+    show(layout(`
+        <div class="card">
+            <h2>🎉 10C Framework Completed</h2>
+            <p>You’ve completed all clarity dimensions.</p>
+            <h3>Total Sections: ${completedC.length}</h3>
+            <h3>Total XP Earned: ${heroXP}</h3>
+        </div>
+
+        <div class="card">
+            <h3>Your Clarity Status</h3>
+            <p>
+            You are no longer in confusion mode.
+            You have explored yourself across Curiosity,
+            Choices, Confidence, Commitment and more.
+            </p>
+        </div>
+
+        <div class="card">
+            <button onclick="renderDashboard()">Go to Dashboard</button>
+        </div>
+    `));
+}
+
+}
+
+show(layout(`
+<div class="card">
+<h3>${currentSection.title}</h3>
+<div class="timer" id="timer">${QUESTION_TIME}</div>
+<p>${currentSection.questions[questionIndex]}</p>
+<div class="option" onclick="nextQuestion()">Yes</div>
+<div class="option" onclick="nextQuestion()">Sometimes</div>
+<div class="option" onclick="nextQuestion()">No</div>
+</div>
+`));
+
+startTimer();
+}
+
+function startTimer(){
+let timeLeft=QUESTION_TIME;
+let el=document.getElementById("timer");
+timer=setInterval(()=>{
+timeLeft--;
+if(el) el.innerText=timeLeft;
+if(timeLeft<=0){
+clearInterval(timer);
+nextQuestion();
+}
+},1000);
+}
+
+function nextQuestion(){
+if(!currentSection) return;
+clearInterval(timer);
+questionIndex++;
+showQuestion();
+}
+
+/* ================= CAREER EXPLORER ================= */
+function renderCareerExplorer(){
+show(layout(`
+<h2>Career Explorer</h2>
+${careerCard("Creative")}
+${careerCard("Technology")}
+${careerCard("Business")}
+`));
+}
+
+function careerCard(title){
+return `
+<div class="card">
+<h3>${title}</h3>
+${savedCareers.includes(title)?"✔ Saved":`<button onclick="saveCareer('${title}')">Save</button>`}
+</div>`;
+}
+
+function saveCareer(title){
+if(!savedCareers.includes(title)){
+savedCareers.push(title);
+careerTracks[title]={weeks:0,projects:0,xp:0};
+}
+renderCareerExplorer();
+}
+
+/* ================= CAREER CONSTRUCTION ================= */
+function renderConstruction(){
+
+if(savedCareers.length===0){
+show(layout(`<div class="card"><h3>Locked</h3></div>`));
+return;
+}
+
+let html="<h2>Career Construction</h2>";
+
+savedCareers.forEach(title=>{
+let track=careerTracks[title];
+let progress=Math.floor((track.weeks/6)*100);
+
+html+=`
+<div class="card">
+<h3>${title}</h3>
+<p>XP: ${track.xp}</p>
+${renderWeeks(title)}
+<p>${track.weeks}/6 Weeks</p>
+<div class="progress"><span style="width:${progress}%"></span></div>
+${renderProjects(title)}
+</div>
+`;
+});
+
+show(layout(html));
+}
+
+function renderWeeks(title){
+let track=careerTracks[title];
+let data=getWeekData();
+let html="";
+for(let i=0;i<6;i++){
+let unlocked=i<=track.weeks;
+html+=`
+<div class="card">
+<h4>Week ${i+1}</h4>
+<ul>
+<li>${data[i][0]}</li>
+<li>${data[i][1]}</li>
+<li>${data[i][2]}</li>
+</ul>
+${track.weeks>i?"✔ Completed":(unlocked?`<button onclick="completeWeek('${title}',${i})">Mark Complete</button>`:"🔒 Locked")}
+</div>`;
+}
+return html;
+}
+
+function completeWeek(title,index){
+let track=careerTracks[title];
+if(track.weeks===index){
+track.weeks++;
+track.xp+=5;
+}
+if(checkLegend(title)) return;
+renderConstruction();
+}
+
+function renderProjects(title){
+let track=careerTracks[title];
+return `
+<h4>Projects</h4>
+<p>Starter Project</p>
+<p>Intermediate Project</p>
+<p>${track.projects}/2 Completed</p>
+${track.projects<2?`<button onclick="completeProject('${title}')">Complete Project</button>`:"✔ Done"}
+`;
+}
+
+function completeProject(title){
+let track=careerTracks[title];
+if(track.projects<2){
+track.projects++;
+track.xp+=10;
+}
+if(checkLegend(title)) return;
+renderConstruction();
+}
+
+function checkLegend(title){
+let track=careerTracks[title];
+if(track.weeks===6 && track.projects===2){
+showLegend();
+return true;
+}
+return false;
+}
+
+function showLegend(){
+show(`
+<div class="legend-screen">
+<h1 style="color:#B57EDC;font-size:40px;">🏆 YOU ARE A LUMINA LEGEND</h1>
+
+<p style="max-width:600px;margin-top:20px;font-size:18px;line-height:1.6;">
+You didn’t just click buttons.  
+You chose a path.  
+You committed when it was uncomfortable.  
+You built something real.
+</p>
+
+<p style="max-width:600px;font-size:18px;line-height:1.6;">
+Most people stay confused.  
+You decided to be clear.
+</p>
+
+<p style="max-width:600px;font-size:18px;line-height:1.6;">
+Lumina was never meant to hold you forever.  
+It was meant to guide you until you could guide yourself.
+</p>
+
+<p style="max-width:600px;font-size:20px;font-weight:bold;margin-top:20px;">
+Now it’s your move.
+</p>
+
+<p style="font-size:22px;margin-top:10px;">
+Go build. Go explore. Go create your future.
+</p>
+
+<h2 style="margin-top:30px;color:#B57EDC;">All the best.</h2>
+
+<p style="margin-top:20px;opacity:0.7;">
+This certifies that you have successfully completed the Lumina Growth Journey.🚀
+</p>
+
+</div>
+`);
+}
+
+function getWeekData(){
+return [
+["Learn basics","Practice","Reflect"],
+["Improve skills","Apply","Review"],
+["Build small project","Test","Fix"],
+["Enhance","Get feedback","Improve"],
+["Advanced practice","Polish","Refine"],
+["Finalize","Present","Celebrate"]
+];
+}
+
+
+/* ================= SHOW ================= */
+/* ================= COUNSELLING ROOM ================= */
+
+function renderCounselling(){
+
+show(layout(`
+
+<div class="card">
+  <h2>🌿 Lumina Counselling Room</h2>
+  <p>
+"JUNIORS , Skills build careers. Character builds destiny 🔥.”
+  </p>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <h3>🗣 Speak Smart</h3>
+    <button onclick="openCounselling('speak')">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>⏰ Time & Discipline</h3>
+    <button onclick="openCounselling('time')">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Decision Maturity</h3>
+    <button onclick="openCounselling('decision')">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>🤝 Teamwork & Friends</h3>
+    <button onclick="openCounselling('friends')">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>🔒 Silent Strength</h3>
+    <button onclick="openCounselling('silent')">Open</button>
+  </div>
+
+  <div class="card">
+    <h3>🌿 Handling Interference</h3>
+    <button onclick="openCounselling('handle')">Open</button>
+  </div>
+
+</div>
+
+`));
+
+}
+
+/* ================= COUNSELLING CONTENT ================= */
+
+function openCounselling(type){
+
+let content = "";
+
+if(type === "speak"){
+content = `
+<h2>🗣 Speak Smart</h2>
+
+<p><strong>Hi Junior, it’s your senior.</strong></p>
+
+<p>The way you speak decides how people see you. One harsh sentence can reduce respect instantly. One calm sentence can increase respect permanently.</p>
+
+<p>Being polite does not mean being weak. Being loud does not mean being strong.</p>
+
+<p>When someone crosses your boundary, don’t become harsh. Become firm.</p>
+
+<p><em>Harsh:</em> “Stop interfering in my life.”</p>
+<p><em>Firm:</em> “I understand you care, but I’d like to handle this in my own way.”</p>
+
+<p>Before speaking, pause. If you cannot think deeply, think simply — If someone said this to me, how would I feel?</p>
+
+<p><em>✨ Your tone builds your image before your talent does.</em></p>
+
+<p><strong>Control your words today, and you control your respect tomorrow.</strong></p>
+`;
+}
+
+if(type === "time"){
+content = `
+<h2>⏰ Time & Discipline</h2>
+
+<p><strong>Hey Junior, do you know something?</strong></p>
+
+<p>Being late doesn’t make you important. It makes you unreliable.</p>
+
+<p>Time discipline builds trust. When you arrive early, you send a message: “I respect this moment.”</p>
+
+<p>If you are always late, people slowly stop depending on you.</p>
+
+<p>Plan your day before sleeping. Leave early. Finish before deadlines.</p>
+
+<p><em>✨ People trust the person who respects time.</em></p>
+
+<p><strong>Respect time now, and time will respect your future.</strong></p>
+`;
+}
+
+if(type === "decision"){
+content = `
+<h2>🧠 Decision Maturity</h2>
+
+<p><strong>Junior, listen carefully.</strong></p>
+
+<p>Anger makes fast decisions. Maturity makes correct decisions.</p>
+
+<p>Pause → Think → Consequence → Decide.</p>
+
+<p>Quick reactions feel powerful. Calm responses are powerful.</p>
+
+<p><em>✨ Silence in the right moment is strength, not weakness.</em></p>
+
+<p><strong>Think once more today, so you don’t regret tomorrow.</strong></p>
+`;
+}
+
+if(type === "friends"){
+content = `
+<h2>🤝 Teamwork & Friendship</h2>
+
+<p><strong>Hi Junior, this part is important.</strong></p>
+
+<p>Your circle shapes your direction.</p>
+
+<p>Healthy friends motivate you, respect your ambition, and celebrate your growth.</p>
+
+<p>Wrong influence distracts you, mocks ambition, and slows progress.</p>
+
+<p>Choose friends who support your growth.</p>
+
+<p><em>✨ Show me your circle, and I’ll show you your future.</em></p>
+
+<p><strong>Choose wisely now, and your future will thank you later.</strong></p>
+`;
+}
+
+if(type === "silent"){
+content = `
+<h2>🔒 Silent Strength</h2>
+
+<p><strong>Junior, here’s something powerful.</strong></p>
+
+<p>Announcing plans feels powerful. Completing them is powerful.</p>
+
+<p>Not every goal needs public validation. Discipline grows quietly.</p>
+
+<p><em>✨ Noise attracts attention. Silence builds success.</em></p>
+
+<p><strong>Work quietly today, shine confidently tomorrow.</strong></p>
+`;
+}
+
+if(type === "handle"){
+content = `
+<h2>🌿 Handling Interference</h2>
+
+<p><strong>Hey Junior, don’t misunderstand quickly.</strong></p>
+
+<p>Not every advice is interference. Sometimes care is expressed imperfectly.</p>
+
+<p>Reacting emotionally creates drama. Responding calmly shows maturity.</p>
+
+<p>Protect your direction. Not every battle deserves your reaction.</p>
+
+<p><em>✨ Not every opinion deserves your energy.</em></p>
+
+<p><strong>Stay calm, stay focused, and let your growth speak.</strong></p>
+`;
+}
+
+show(layout(`
+<div class="card">
+${content}
+<br>
+<button onclick="renderCounselling()">Back</button>
+</div>
+`));
+
+}
+function show(html){
+document.getElementById("app").innerHTML=html;
+}
+
+renderIntro();
+
+</script>
+</body>
+</html>
